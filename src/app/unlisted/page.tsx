@@ -46,6 +46,36 @@ const pages = [
     desc: "Host-side prep for recording day: framing, headroom, screen-share setup.",
   },
   {
+    href: "/setup/costs-by-business",
+    title: "SETUP: Costs by business",
+    desc: "Reel 7 SETUP guide: one card, every cost booked to the right business.",
+  },
+  {
+    href: "/setup/bill-filing",
+    title: "SETUP: Never lose a bill",
+    desc: "Reel 6 SETUP guide: send a bill on WhatsApp, it files it in Drive.",
+  },
+  {
+    href: "/setup/email-assistant",
+    title: "SETUP: Run it from email",
+    desc: "Reel 5 SETUP guide: email the AI a job, it replies with what it did.",
+  },
+  {
+    href: "/setup/real-margin",
+    title: "SETUP: Real margin",
+    desc: "Reel 4 SETUP guide: monthly margin report from card and bank statements.",
+  },
+  {
+    href: "/setup/getting-paid",
+    title: "SETUP: Getting paid",
+    desc: "Reel 3 SETUP guide: monthly payment reminder, check, late alert.",
+  },
+  {
+    href: "/setup/ai-employee",
+    title: "SETUP: AI employee",
+    desc: "Reels 1 and 2 SETUP guide, and the base every other SETUP guide builds on.",
+  },
+  {
     href: "/upload",
     title: "Upload",
     desc: "Internal tool: paste a transcript, generates the full content package (titles, posts, show notes).",
