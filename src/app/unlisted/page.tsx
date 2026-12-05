@@ -46,6 +46,36 @@ const pages = [
     desc: "Host-side prep for recording day: framing, headroom, screen-share setup.",
   },
   {
+    href: "/setup/night-shift",
+    title: "SETUP: Night shift",
+    desc: "Reel 13 SETUP guide: inbox, end-of-day report, morning scan and 7 AM list on a timer.",
+  },
+  {
+    href: "/setup/daily-report",
+    title: "SETUP: End-of-day report",
+    desc: "Reel 12 SETUP guide: progress logged as it happens, summary at 11:55 PM.",
+  },
+  {
+    href: "/setup/content-system",
+    title: "SETUP: Video topics",
+    desc: "Reel 11 SETUP guide: outliers matched to your proof list, scripted by your rules.",
+  },
+  {
+    href: "/setup/video-editing",
+    title: "SETUP: AI video editor",
+    desc: "Reel 10 SETUP guide: best takes, dead air cut, exported and filed.",
+  },
+  {
+    href: "/setup/warm-intros",
+    title: "SETUP: Warm intros",
+    desc: "Reel 9 SETUP guide: who in your contacts can introduce you.",
+  },
+  {
+    href: "/setup/client-deck",
+    title: "SETUP: Client deck",
+    desc: "Reel 8 SETUP guide: designed Google Slides deck from a brief on your phone.",
+  },
+  {
     href: "/setup/costs-by-business",
     title: "SETUP: Costs by business",
     desc: "Reel 7 SETUP guide: one card, every cost booked to the right business.",

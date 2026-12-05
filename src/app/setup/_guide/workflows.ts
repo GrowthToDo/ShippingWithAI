@@ -1,4 +1,4 @@
-// Content for the per-reel SETUP pages (Reels 3 to 7). Each one is sent to
+// Content for the per-reel SETUP pages (Reels 3 to 13). Each one is sent to
 // people who comment SETUP on that reel. Claims must match what the workflow
 // actually does today; the scripts doc is the source of truth for the facts.
 
@@ -288,6 +288,330 @@ Never pay, move money or email anyone. Run it on last month's statement first an
       ["Do I need a separate card per business?", "That's the textbook answer, and it's fine if you have it. This is for the rest of us, who put everything on one card."],
       ["What about a cost shared by two businesses?", "Add a rule that splits it, for example half each. It books each share to its sheet."],
       ["How long until it needs no help?", "Most people's review list is short by the second or third month, because every answer becomes a rule."],
+    ],
+  },
+  "client-deck": {
+    slug: "client-deck",
+    reel: 8,
+    title: "Make a client deck from your phone",
+    intro:
+      "This is the guide we promised in the video. You message your AI what the deck is for, and it sends back a designed Google Slides deck you can edit and share. No laptop, no fighting with fonts and boxes.",
+    how: [
+      ["You brief it like a colleague", "On WhatsApp or Telegram: who it's for, what you want them to do, how many slides. \"Make it look good.\""],
+      ["It writes the slides", "One clear message per slide, in plain words."],
+      ["It builds the design", "From a fixed set of layouts: title slide, numbered cards, step-by-step flow, grid, big number, closing next steps. Long text is sized to fit."],
+      ["You get a Google Slides link", "A normal, editable file in your Drive. Change a line, then share it yourself."],
+    ],
+    howNote: "The design comes from one template you approve once, so every deck looks consistent and nothing looks thrown together.",
+    needs: [
+      ["Google Drive, connected", "Already part of your AI employee setup."],
+      ["Your colours", "Two brand colours, or pick one of the themes it shows you."],
+      ["One deck you'd be happy to send", "Optional. Show it as the style to match."],
+    ],
+    steps: [
+      ["Paste the instruction below", "It builds a small deck-maker on your computer: a fixed set of slide layouts in your colours."],
+      ["Approve the sample deck", "It makes one sample with every layout. Ask for changes until you like it. That design is then fixed."],
+      ["Ask for your first real deck", "From your phone: \"Make a 6-slide deck for [client]: their problem, our idea, the steps, next steps.\""],
+      ["Check it, then share", "Open the link, fix any line you want, and share it from Google Slides yourself."],
+    ],
+    prompt: `I want you to make designed slide decks for me in Google Slides, from a short brief I send on my phone.
+
+Details:
+- My colours: [two colours, or "show me 3 themes to pick from"]
+- Save decks in this Drive folder: [folder name or link]
+
+Set it up once:
+1. Build a small deck-maker on this computer that turns a short outline into a slide deck using a fixed set of layouts: title slide, numbered cards (2 to 4), step-by-step flow, grid of up to 6 points, big number or quote, and a closing slide with next steps.
+2. Use my colours and one clean font. Shrink text to fit so nothing spills out of a box.
+3. Upload each deck to my Drive folder as an editable Google Slides file and send me the link.
+4. Make one sample deck that uses every layout and show it to me. Change it until I approve. After that, never change the design unless I ask.
+
+Every time after that:
+- When I ask for a deck, write the outline from my brief, build it with the approved layouts, and send me the link.
+- Never share the deck, never send it to anyone, and never edit an existing deck unless I ask. I check it and share it myself.`,
+    rules: [
+      "It only creates new files in your Drive. It never shares, sends or deletes anything.",
+      "The design is fixed after you approve it, so decks stay consistent.",
+      "Every deck is a normal Google Slides file you can edit before sharing.",
+      "You read it before anyone else sees it.",
+    ],
+    faq: [
+      ["Can it use my company's template?", "Yes. Share one of your existing decks in the setup and ask it to match the colours and fonts. It builds its layouts to look like yours."],
+      ["Do I need to be at my laptop?", "No. You send the brief from your phone and get a link back. Your laptop just needs to be on, as in the AI employee guide."],
+      ["What if a slide is wrong?", "Open the link and edit it like any Google Slides deck, or reply \"change slide 3 to...\" and it rebuilds the deck."],
+      ["Can it add charts or images?", "Keep the first version to text layouts. Once you're happy, ask it to add a chart layout. It adds one layout at a time, so nothing breaks."],
+    ],
+  },
+
+  "warm-intros": {
+    slug: "warm-intros",
+    reel: 9,
+    title: "Find who can introduce you",
+    intro:
+      "This is the guide we promised in the video. Hand your AI your phone contacts once. For the people who matter, it keeps a short note on where they work and who knows whom. Then ask it who can introduce you to any company.",
+    how: [
+      ["You export your contacts", "From your phone, as one file. You do the export yourself, so you decide what it sees."],
+      ["It keeps notes on the people who matter", "Where they work, who introduced you, and who they can introduce you to. It builds these up as you mention people."],
+      ["You ask", "\"Who can introduce me to someone at [company]?\""],
+      ["It answers", "With the names, and how you know each person."],
+    ],
+    howNote: "It never messages anyone. Asking for the introduction stays with you.",
+    needs: [
+      ["Your contacts file", "On iPhone: Contacts, select all, Export (a .vcf file). On Android: Contacts, Fix and manage, Export to file."],
+      ["A folder for it", "A private folder on the AI's computer where the contacts file and the notes live."],
+      ["Ten minutes of your memory", "The first notes come from you: who works where, who introduced you to whom."],
+    ],
+    steps: [
+      ["Export your contacts", "Save the file and send it to your AI, or drop it in its folder."],
+      ["Paste the instruction below", "It turns the file into a clean list it can search."],
+      ["Start with your top 20", "Tell it about the 20 people you work with most: where they are and who they know. It writes a note for each."],
+      ["Ask your first question", "\"Who can introduce me to someone at [company]?\" Correct anything it gets wrong; it updates the notes."],
+    ],
+    prompt: `I want you to help me find warm introductions from my own network.
+
+Details:
+- My contacts file: [where you saved the .vcf export]
+- Keep everything in this private folder: [folder]
+
+Set it up:
+1. Turn my contacts file into a simple list: name, phone, email, company. Keep it in the folder. Never upload it anywhere else.
+2. For people I tell you about, keep one short note each: where they work, their role, how I know them, who introduced us, and who they can introduce me to. Link people to each other where I say they know each other.
+3. Whenever I mention someone new in our chats, check the list for their details and add or update their note.
+
+When I ask "Who can introduce me to someone at [company]?":
+- Check the notes for anyone at that company, anyone who has worked there, and anyone who can introduce me to someone there.
+- Answer with the names and how I know each one. If there's no one, say so plainly. Never guess.
+
+Rules: never message, email or contact anyone on my behalf. Never share the list or the notes. When I send a fresh export, update the list and tell me what changed.`,
+    rules: [
+      "You export the contacts yourself. It never reaches into your phone or accounts.",
+      "Everything stays in one private folder on its computer.",
+      "It never contacts anyone. It only tells you who to ask.",
+      "If it doesn't know, it says so instead of guessing.",
+    ],
+    faq: [
+      ["Does it need notes for all my contacts?", "No. Thousands of contacts stay a plain list. Notes are only for the people who matter, and they build up as you mention people."],
+      ["How do I keep it up to date?", "Export your contacts again every month or two and send the new file. It updates the list and tells you who's new."],
+      ["Can it find people on LinkedIn?", "Keep this to your own network. That's what makes the introductions warm."],
+      ["Is my contact list safe?", "It stays in a private folder on your AI's computer and is never shared or uploaded. You decide what goes in, because you make the export."],
+    ],
+  },
+
+  "video-editing": {
+    slug: "video-editing",
+    reel: 10,
+    title: "Let your AI edit your videos",
+    intro:
+      "This is the guide we promised in the video. You record scene by scene, then type one line, like \"Reel 5 is done.\" Your AI finds your best takes, cuts the dead air, exports the video and files it.",
+    how: [
+      ["You record", "Scene by scene in Borumi, a recording and editing app your AI can work in directly."],
+      ["You type one line", "\"Reel 5 is done.\""],
+      ["It finds your best takes", "It reads back everything you said. If you said a line twice, it keeps the better one. If you said \"let me redo that,\" the whole attempt goes."],
+      ["It cuts the dead air, gently", "Long pauses go, but it leaves a beat around each line so it doesn't feel jumpy."],
+      ["It files everything", "It exports the clean cut in 4K, keeps an uncut copy for your editor, uploads both to Drive, and updates your script to match what you actually said."],
+    ],
+    needs: [
+      ["Borumi on your Mac", "With its MCP connection switched on in settings, so your AI can open projects, read transcripts, cut and export."],
+      ["A Drive folder for finished videos", "One subfolder per video works well."],
+      ["Your script doc", "Optional. If your scripts live in a Google Doc, it updates them to what you actually said."],
+    ],
+    steps: [
+      ["Install Borumi and turn on MCP", "Then connect it to your AI, the same way you connected Google in the AI employee guide."],
+      ["Paste the instruction below", "It saves your editing rules so it edits the same way every time."],
+      ["Record one test video", "Say one line twice and stop once to say \"let me redo that,\" so you can see it pick the right takes."],
+      ["Type \"Test is done\"", "Watch the result once. Tell it what felt off, like \"too tight\", and it updates its rules."],
+    ],
+    prompt: `I want you to be my video editor. I record in Borumi; you edit.
+
+Details:
+- Save finished videos here: [Drive folder]
+- My scripts are in: [Google Doc link, or "none"]
+
+When I say "[video name] is done":
+1. Never touch my original. First make a duplicate of the project called "[name] (RAW)" and export it uncut, so my editor always has every take.
+2. Transcribe the recording. For every line, keep my best take, usually the last complete one. If I say "let me redo that" or start over, cut the whole attempt.
+3. Cut dead air, but leave about 0.4 seconds around each line and keep short natural pauses. It should feel like me talking, not a montage.
+4. Add nothing: no captions, music, zooms or text unless I ask.
+5. Read the transcript of your cut back to yourself. It should read as one clean take, in script order. Then export at the highest quality.
+6. Upload the clean cut and the RAW file to a new subfolder in my Drive folder and send me the links.
+7. If I have a script doc, rewrite that video's script to exactly what I said in the final cut, and tell me any words you weren't sure you heard right.
+
+Save these rules so you edit the same way every time. When I give feedback on a cut, update the rules.`,
+    rules: [
+      "Your original recording is never changed. It always keeps an uncut copy.",
+      "It adds nothing you didn't ask for.",
+      "It tells you which words it wasn't sure it heard right, instead of guessing.",
+      "Watch every video once before you post it.",
+    ],
+    faq: [
+      ["Does it work with other editing apps?", "This guide uses Borumi because your AI can work inside it directly. Apps without that connection need a different setup."],
+      ["Can it add captions too?", "Yes, ask for them. Start with clean cuts, so you can judge the edit itself first."],
+      ["What if it picks the wrong take?", "Say which line and which take you want. It fixes the cut and remembers why."],
+      ["How long does it take?", "A few minutes of footage takes a few minutes to cut, plus the export. You don't have to watch."],
+    ],
+  },
+
+  "content-system": {
+    slug: "content-system",
+    reel: 11,
+    title: "Let your AI pick your video topics",
+    intro:
+      "This is the guide we promised in the video. Your AI looks at what's already working in your niche, matches it to things you've actually done, and writes the script by the rules you follow. It never copies, and it never makes things up.",
+    how: [
+      ["Find", "It scans your research tool for videos doing at least twice as well as their creator's usual."],
+      ["Match", "For each one, it looks through your own list of things you've done for something that solves the same problem. No match, no video."],
+      ["Pitch", "It shows you a short table: the video that's working, and your true version. You pick."],
+      ["Write", "It writes the script by your scripting rules: a hook, the lines that keep people watching, a reset around 25 seconds, and one clear ask."],
+      ["Load", "It puts each scene into your recording app with a note on what to film. You hit record."],
+    ],
+    needs: [
+      ["Sandcastles", "A research tool that tracks short-form videos and spots outliers. Connect it to your AI and build a watchlist of 10 to 20 creators in your niche."],
+      ["A proof list", "A plain list of things you've actually built, run or achieved. This is where every video's substance comes from."],
+      ["Your scripting rules", "A short-form course or guide you follow, saved as one file. Your AI checks every script against it."],
+      ["Somewhere to put scripts", "A Google Doc, plus Borumi if you want the scenes loaded for you."],
+    ],
+    steps: [
+      ["Set up the watchlist", "In Sandcastles, add creators your viewers already watch."],
+      ["Write your proof list", "Ten lines to start: what you built, what it does, a real result. Keep adding to it."],
+      ["Paste the instruction below", "Point it at your watchlist, your proof list and your scripting rules."],
+      ["Run your first batch", "Ask for 6 topics. Pick 3. Read each script out loud before you record and change anything that doesn't sound like you."],
+    ],
+    prompt: `I want you to find my next short videos and script them.
+
+Details:
+- Research tool: Sandcastles (connected), my watchlist
+- My proof list: [file or doc link]
+- My scripting rules: [file or doc link]
+- Put scripts in: [Google Doc link]
+
+When I say "next batch":
+1. Find videos in my watchlist from the last 60 days doing at least 2x their creator's usual. Skip ads, off-topic videos and anything that only works because of one example I can't match.
+2. For each one, look for something on my proof list that solves the same problem. If nothing on the list matches, drop it. Never invent a result, a number or an experience.
+3. Show me a short table: the video that's working (creator, how well it did, what it says) and my true version. Rank them. Then wait for my pick.
+4. For each topic I pick, write one script by my scripting rules, 45 to 90 seconds, plus 3 spoken hooks and 3 on-screen text hooks. Every claim must come from my proof list.
+5. Put each script in the doc, with the reference video's link and the facts it relies on.
+6. If I use Borumi, create a project for each video with one scene per part of the script and a note on what to film.
+
+Never copy a script, a hook word for word, or someone else's example.`,
+    rules: [
+      "Every claim comes from your proof list. If it isn't true, it isn't in the script.",
+      "It pitches topics first and waits for your pick.",
+      "It borrows what's working, the topic and the structure, never the words.",
+      "You read every script out loud before recording.",
+    ],
+    faq: [
+      ["Isn't this just copying viral videos?", "No. The viral video only tells you which topic people want right now. The substance comes from your own proof list, so the video is yours."],
+      ["Do I need Sandcastles?", "It's what this setup uses to find outliers. Any research tool your AI can read from works the same way."],
+      ["Where do I get scripting rules?", "From a short-form course or guide you trust, saved as one file. The clearer the rules, the better the scripts."],
+      ["How many videos does one batch make?", "Ask for 6 to 9 topics, pick the best, and record them in one sitting."],
+    ],
+  },
+
+  "daily-report": {
+    slug: "daily-report",
+    reel: 12,
+    title: "Let your AI write your end-of-day report",
+    intro:
+      "This is the guide we promised in the video. Your AI logs every bit of progress as it happens, then closes your day at 11:55 PM with a short summary per project. You read it on your phone in the morning.",
+    how: [
+      ["It logs progress as it happens", "A call, a decision, a half-done draft. Not just finished tasks. Each line gets the time."],
+      ["At 11:55 PM, it closes your day", "Anything you ticked off your list gets logged and cleared."],
+      ["It writes the summary", "One short line per project, short enough for one phone screen."],
+      ["You read it in the morning", "On Telegram or WhatsApp, and you're back in the flow in seconds."],
+    ],
+    howNote: "If it ever misses a night, the next run catches up the missing day.",
+    needs: [
+      ["Telegram or WhatsApp, connected", "Already part of your AI employee setup."],
+      ["A done log", "One plain file where progress goes, newest day at the top. It creates it for you."],
+      ["Your to-do list in a file", "Optional. If your list lives in a file it can read, ticked items get logged and cleared each night."],
+    ],
+    steps: [
+      ["Paste the instruction below", "It creates the done log and the nightly schedule."],
+      ["Work with it for a day", "Each time you finish or move something along together, it adds a line with the time."],
+      ["Read your first summary", "The next morning. Tell it if it's too long or missed something."],
+      ["Leave it running", "After a week, scroll back. You'll see exactly what moved, and when."],
+    ],
+    prompt: `I want a running record of my progress and a short summary every night.
+
+Details:
+- Keep the done log here: [file or folder]
+- My to-do list file: [file, or "none"]
+- Send summaries to: [Telegram or WhatsApp]
+
+During the day:
+1. Whenever something moves forward with me, log it in the done log straight away, under today's date, with the time: what got done, in plain words. Log progress, not just finished tasks. Never wait until the end of the day.
+
+At 11:55 PM every night:
+2. If I have a to-do list file, log every ticked item in the done log and remove it from the list. Never touch unticked items.
+3. Write today's summary from the done log: one short line per project, most important first, under 800 characters in total. A quiet day gets one line.
+4. Send me the summary. If any of the last 7 days has no summary, write it too.
+
+Schedule this so it runs every night by itself, including after the computer restarts. If a run fails, tell me in one line.`,
+    rules: [
+      "It only adds to the log. It never deletes past entries.",
+      "Unticked items on your list are never touched.",
+      "The summary fits one phone screen. The detail stays in the log.",
+      "If a night's run fails, it tells you.",
+    ],
+    faq: [
+      ["Do I have to tell it everything I do?", "No. It logs what you do together, plus anything you tick off your list. Mention the rest in a quick message and it logs that too."],
+      ["Why log progress and not just finished tasks?", "Because most days are half-finished things. Logging the steps is what makes a month of entries show real movement."],
+      ["Can it send a weekly report too?", "Yes. Ask it to write a weekly summary from the done log every Sunday night."],
+      ["What does it need to be on for?", "Your AI's computer has to be on at 11:55 PM. That's why the AI employee guide uses an always-on laptop."],
+    ],
+  },
+
+  "night-shift": {
+    slug: "night-shift",
+    reel: 13,
+    title: "Give your AI the night shift",
+    intro:
+      "This is the guide we promised in the video. An always-on computer at home runs your AI around the clock. Overnight it checks your inbox, closes your day, and has your morning ready before you are.",
+    how: [
+      ["Every 5 minutes", "It checks its inbox. Jobs you emailed it get done and answered."],
+      ["11:55 PM", "It closes your day and writes your summary."],
+      ["6:30 AM", "It scans your email and flags anything overdue. It suggests fixes, but changes nothing until you say yes."],
+      ["7:00 AM", "Today's list lands on your phone."],
+    ],
+    howNote: "No server to rent. It's the same always-on computer from the AI employee guide, with a few jobs on a timer.",
+    needs: [
+      ["Your AI employee, always on", "Set up as in the AI employee guide, on a computer that stays on and plugged in."],
+      ["Telegram or WhatsApp, connected", "Where the morning messages arrive."],
+      ["The two guides it builds on", "Run your business from your email, and the end-of-day report. Set those up first."],
+    ],
+    steps: [
+      ["Set up the email jobs and the nightly report", "Follow those two guides first. They're the first two shifts."],
+      ["Paste the instruction below", "It adds the morning scan and the 7 AM list, and puts all four on a timer."],
+      ["Check the schedule", "Ask it to list every job and when it runs. Check it matches what's below."],
+      ["Let it run for a week", "Each morning, read what it flagged and say yes or no to its suggestions."],
+    ],
+    prompt: `I want you to work a night shift on this computer.
+
+Details:
+- My to-do list file: [file]
+- Send morning messages to: [Telegram or WhatsApp]
+- Already set up: email jobs every 5 minutes, and the 11:55 PM end-of-day report
+
+Add these two jobs:
+1. 6:30 AM every day: scan my inbox for anything I need to deal with, and list anything overdue on my to-do list or follow-ups. Suggest what to do about each. Do not change, send or delete anything. Wait for my yes.
+2. 7:00 AM every day: send me today's items from my to-do list, short enough for one phone screen.
+
+Then:
+3. Make sure all four jobs (every 5 minutes, 11:55 PM, 6:30 AM, 7:00 AM) run by themselves, including after the computer restarts.
+4. Show me the full schedule, and send me one line if any job fails.
+
+Overnight, only do things I can undo. Anything that sends, deletes or spends waits for me.`,
+    rules: [
+      "Overnight it only does things you can undo.",
+      "The morning scan suggests. It changes nothing until you say yes.",
+      "Nothing is sent to anyone but you.",
+      "If a job fails, you get one line telling you.",
+    ],
+    faq: [
+      ["Does it need a special computer?", "No. An old laptop or a small desktop that stays on works, as in the AI employee guide."],
+      ["Is my data kept at home?", "Your files and notes live on that computer. The AI model itself is a cloud service, so be as careful with it as with any app you give access to."],
+      ["What if the power goes out?", "The jobs start again by themselves when it restarts. Plug it into a UPS if outages are common where you live."],
+      ["Can I change the times?", "Yes. Tell it new times and it updates the schedule."],
     ],
   },
 };
