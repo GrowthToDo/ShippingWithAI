@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { NotHome } from "@/look/not-home";
 import "./globals.css";
 
 const inter = Inter({
@@ -45,8 +46,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#EBE2CF] text-[#1b1c1b]">
 
-        {/* Nav */}
-        <header className="bg-[#EBE2CF] border-b border-[#d4ccba]/70 sticky top-0 z-50">
+        {/* Nav: the /look-8 and /look-10 options have their own (src/look) */}
+        <NotHome><header className="bg-[#EBE2CF] border-b border-[#d4ccba]/70 sticky top-0 z-50">
           <nav className="flex justify-between items-center w-full px-6 py-6 max-w-5xl mx-auto">
             <a
               href="/"
@@ -65,12 +66,12 @@ export default function RootLayout({
               </a>
             </div>
           </nav>
-        </header>
+        </header></NotHome>
 
         <main className="flex-1">{children}</main>
 
         {/* Footer */}
-        <footer className="bg-[#EBE2CF] border-t border-[#d4ccba]/40 py-20">
+        <NotHome><footer className="bg-[#EBE2CF] border-t border-[#d4ccba]/40 py-20">
           <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-12">
             <div>
               <div className="text-sm font-bold font-[family-name:var(--font-space-grotesk)] uppercase tracking-widest mb-4">
@@ -105,7 +106,7 @@ export default function RootLayout({
               © MMXXVI Shipping with AI
             </div>
           </div>
-        </footer>
+        </footer></NotHome>
 
       </body>
     </html>
