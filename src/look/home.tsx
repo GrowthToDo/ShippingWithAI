@@ -1,7 +1,6 @@
 import { episodes, type Episode } from "@/data/episodes";
-import { Megaphone, Print } from "./art";
+import { Print, type Ink } from "./art";
 import { Shelf } from "./hero";
-import { Wheel } from "./wheel";
 import { HostCards, Listen } from "./ui";
 import { SUBSTACK } from "./links";
 import type { Person } from "./people";
@@ -9,7 +8,7 @@ import type { Person } from "./people";
 const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 const by = (id: string) => episodes.find((e) => e.youtubeId === id) as Episode;
 
-const once = "Most people assume AI is complicated, something meant for engineers. Then they watch a real person build the real thing on screen: the tools, the prompts, the decisions, the mistakes. The guests are builders; you don't have to be. If you can follow a screen share, you can copy the workflow. This is where AI goes from hype to implementation.";
+const once = "AI looks complicated until you watch someone use it. Here, a real person builds the real thing on screen: the tools, the prompts, the decisions, the mistakes. The guests are builders; you don't have to be. If you can follow a screen share, you can copy the workflow. This is where AI goes from hype to implementation.";
 const story = [
   "Gautham got Rahul started. One tool, one workflow, one real demonstration and that was enough to change how Rahul worked entirely.",
   "That's the show. If you could do that for one person, you could do it for thousands. Every episode is us trying to give someone else that same moment and learning something new in the process ourselves.",
@@ -49,43 +48,8 @@ function Close() {
   );
 }
 
-// Look 8. To feature an episode: video id, guest photo, one word (4 to 6 letters), colour scheme.
-const shouts: [string, Person, string, number][] = [
-  ["WZW7n37quOI", "sherry", "SALES", 4],
-  ["aHIzuZObWHM", "binh", "DEALS", 1],
-  ["7s78wPJnKB0", "tiago", "HOMES", 2],
-  ["NnatCI_rREA", "bhanu", "DEMO", 3],
-  ["7f2Ee8_PwZs", "manas", "INTERN", 6],
-  ["CfskZEj14uQ", "arjun", "CHATS", 5],
-];
-
-export function HomeShout() {
-  return (
-    <>
-      <Wheel>
-        <h1>Every episode is a workflow you can <b>steal</b></h1>
-        <p>{about}</p>
-      </Wheel>
-      <section className="pass w" id="episodes">
-        <h2>Pass it on</h2>
-        <div className="cards">
-          {shouts.map(([id, who, word, scheme]) => {
-            const e = by(id);
-            return <a key={id} href={e.substackUrl} {...out}><Megaphone word={word} who={who} scheme={scheme} /><p className="t">{e.title}<small>{e.guest}, {e.company}</small></p></a>;
-          })}
-        </div>
-      </section>
-      <section className="once"><div className="w"><h2>You just need to see it done once</h2><p>{once}</p></div></section>
-      <EpisodeList title="Every episode" />
-      <Hosts title="Gautham told Rahul" />
-      <Listen title="Hear the next one" />
-      <Close />
-    </>
-  );
-}
-
-// Look 10. To feature an episode: video id, guest photo, short result, panel ink, three photo inks.
-const pulls: [string, Person, string, string, string][] = [
+// To feature an episode: video id, guest photo, short result, panel ink, three photo inks.
+const pulls: [string, Person, string, Ink, string][] = [
   ["WZW7n37quOI", "sherry", "7 figures raised", "c", "aeb"],
   ["tlbIptJtw5I", "sushant", "4 hours into 10 minutes", "a", "cfd"],
   ["-GxELVga1wE", "melody", "8 years into 1 month", "b", "dca"],
@@ -93,12 +57,12 @@ const pulls: [string, Person, string, string, string][] = [
   ["AhQVNA_9MRE", "natasha", "An inbox into a brief", "d", "cba"],
 ];
 
-export function HomePrints() {
+export function Homepage() {
   return (
     <>
       <div className="hero">
         <div className="pitch">
-          <h1>Every episode is a workflow you can <b>steal.</b></h1>
+          <h1>Every episode is a workflow you can <b aria-label="steal.">{[..."steal."].map((c, i) => <i key={c} aria-hidden="true" style={{ background: `var(--${"acbfde"[i]})` }}>{c}</i>)}</b></h1>
           <p>{about}</p>
           <a className="btn" href="#episodes">Pick an episode to steal</a>
         </div>
@@ -110,15 +74,15 @@ export function HomePrints() {
           return (
             <a key={id} href={e.substackUrl} {...out}>
               <div className="panel" style={{ background: `var(--${ink})` }}><h2>{line}</h2><p>{e.title}<br />{e.guest}, {e.company}</p></div>
-              <div className="trio">{[...set].map((c) => <Print key={c} who={who} ink={c} />)}</div>
+              <div className="trio">{[...set].map((c) => <Print key={c} who={who} ink={c as Ink} />)}</div>
             </a>
           );
         })}
       </section>
       <section className="once"><div className="w"><h2>You just need to see it done once.</h2><p>{once}</p></div></section>
-      <EpisodeList title="The full edition" />
+      <EpisodeList title="All the episodes" />
       <Hosts title="Rahul copied Gautham" />
-      <Listen title="Get the next print" />
+      <Listen title="Get the next episode" />
       <Close />
     </>
   );

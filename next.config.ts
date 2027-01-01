@@ -8,12 +8,8 @@ const nextConfig: NextConfig = {
         destination: "https://growthtodo.neetocal.com/shipping-with-ai",
         permanent: false,
       },
-      // Static page in public/looks: Rahul and Gautham pick a new look here. Unlisted.
-      {
-        source: "/looks",
-        destination: "/looks/index.html",
-        permanent: false,
-      },
+      // Addresses used while the new look was being picked (Dec 2026).
+      ...["/looks", "/looks/:path*", "/look-8", "/look-10"].map((source) => ({ source, destination: "/", permanent: false })),
     ];
   },
 };

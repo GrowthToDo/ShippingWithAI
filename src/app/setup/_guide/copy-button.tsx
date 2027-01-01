@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label = "Copy instruction" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -13,9 +13,9 @@ export function CopyButton({ text }: { text: string }) {
           setTimeout(() => setCopied(false), 2000);
         });
       }}
-      className="text-xs font-bold border border-[#994200] text-[#994200] px-3 py-1.5 hover:bg-[#994200] hover:text-white transition-colors"
+      className="btn sm"
     >
-      {copied ? "Copied" : "Copy instruction"}
+      {copied ? "Copied" : label}
     </button>
   );
 }

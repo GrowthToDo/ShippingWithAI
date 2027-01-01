@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { Print, type Ink } from "@/look/art";
+import { Key } from "@/look/key";
+import type { Person } from "@/look/people";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Fixed 16:9 canvas, scaled to fit the viewport. Arrow keys / space / click
@@ -11,17 +13,17 @@ const H = 900;
 
 // Guest wall: Gautham's pick of seven episodes (26 Oct 2026). Listed here
 // rather than looked up because Binh and Max are not in data/episodes.ts yet.
-const wall = [
-  { guest: "Natasha Lee", company: "AI Consultant", youtubeId: "AhQVNA_9MRE" },
-  { guest: "Itamar Novick", company: "Recursive Ventures", youtubeId: "C5TrZsZVqH8" },
-  { guest: "Bhanu Teja", company: "SiteGPT.ai", youtubeId: "NnatCI_rREA" },
-  { guest: "Melody Koh", company: "NextView Ventures", youtubeId: "-GxELVga1wE" },
-  { guest: "Binh Tran", company: "Ascend Vietnam Ventures", youtubeId: "aHIzuZObWHM" },
-  { guest: "Tiago Costa Alves", company: "Librarian", youtubeId: "7s78wPJnKB0" },
-  { guest: "Max Del Vita", company: "Symplehost.ai", youtubeId: "I992ep0ozmc" },
+const wall: { guest: string; company: string; who: Person }[] = [
+  { guest: "Natasha Lee", company: "AI Consultant", who: "natasha" },
+  { guest: "Itamar Novick", company: "Recursive Ventures", who: "itamar" },
+  { guest: "Bhanu Teja", company: "SiteGPT.ai", who: "bhanu" },
+  { guest: "Melody Koh", company: "NextView Ventures", who: "melody" },
+  { guest: "Binh Tran", company: "Ascend Vietnam Ventures", who: "binh" },
+  { guest: "Tiago Costa Alves", company: "Librarian", who: "tiago" },
+  { guest: "Max Del Vita", company: "Symplehost.ai", who: "max" },
 ];
 
-const display = "font-[family-name:var(--font-space-grotesk)]";
+const display = "font-extrabold tracking-[-0.045em]";
 
 // Screen recorders put the camera bubble bottom-right, so every slide keeps
 // the right-hand strip clear. Press C to see the guide circle while rehearsing.
@@ -30,67 +32,65 @@ const CAM = 400;
 const pad = "pl-32 pr-[460px]";
 
 function Kicker({ children }: { children: React.ReactNode }) {
-  return <p className="text-[22px] font-semibold uppercase tracking-[0.25em] text-[#994200] mb-10">{children}</p>;
+  return <p className="text-[30px] font-extrabold  text-[#15101c] mb-10">{children}</p>;
 }
 
 const slides: React.ReactNode[] = [
   // 1. Title
-  <div key="title" className={`w-full h-full bg-[#994200] text-white flex flex-col items-start justify-center text-left ${pad}`}>
-    <Image src="/cover.png" alt="" width={200} height={200} className="rounded-full mb-12" priority />
-    <h1 className={`${display} font-bold text-[84px] leading-[1.05] tracking-[-0.03em] max-w-[1300px] [text-wrap:balance]`}>
+  <div key="title" className={`w-full h-full flex flex-col items-start justify-center text-left ${pad}`} style={{ background: "var(--c)" }}>
+    <div className="flex gap-0 mb-12">{([["Sales", "demo", "a", "c"], ["Daily", "brief", "b", "d"], ["AI", "intern", "e", "f"]] as const).map(([o, t, wall, l]) => <div key={o} className="w-[190px] p-5" style={{ background: `var(--${wall})` }}><Key one={o} two={t} ink={l} /></div>)}</div>
+    <h1 className={`${display} text-[84px] leading-[1.05] max-w-[1300px] [text-wrap:balance]`}>
       Real AI workflows, shown on screen by the people who built them.
     </h1>
-    <p className="text-[30px] text-white/70 mt-10">Shipping with AI · Every episode is a workflow you can <span className="italic">steal.</span></p>
+    <p className="text-[30px]  mt-10">Shipping with AI · Every episode is a workflow you can <span className="italic">steal.</span></p>
   </div>,
 
   // 2. What the show is
-  <div key="show" className={`w-full h-full flex flex-col justify-center ${pad}`}>
+  <div key="show" className={`w-full h-full flex flex-col justify-center ${pad}`} style={{ background: "var(--b)" }}>
     <Kicker>The show</Kicker>
-    <h2 className={`${display} font-bold text-[72px] leading-[1.08] tracking-[-0.02em] text-[#1b1c1b] max-w-[1300px]`}>
+    <h2 className={`${display} text-[72px] leading-[1.08] text-[#15101c] max-w-[1300px]`}>
       Start to finish, every step visible. No theory, no commentary.
     </h2>
-    <p className="text-[32px] text-[#564339] mt-10 max-w-[1100px] leading-[1.5]">
+    <p className="text-[32px] text-[#15101c] mt-10 max-w-[1100px] leading-[1.5]">
       A builder shares their screen and walks through the workflow the way they run it every day. The viewer leaves with something to use that week.
     </p>
   </div>,
 
   // 3. Guest wall
-  <div key="guests" className={`w-full h-full flex flex-col justify-center ${pad}`}>
+  <div key="guests" className={`w-full h-full flex flex-col justify-center ${pad}`} style={{ background: "#fff" }}>
     <Kicker>Who has come on</Kicker>
-    <div className="grid grid-cols-4 gap-5">
-      {wall.map((ep) => (
-        <div key={ep.youtubeId} className="bg-[#f0ebe9] rounded-sm overflow-hidden">
-          <div className="relative aspect-video">
-            <Image src={`https://img.youtube.com/vi/${ep.youtubeId}/hqdefault.jpg`} alt="" fill unoptimized className="object-cover" />
-          </div>
+    <div className="grid grid-cols-4 gap-x-0 gap-y-3 w-[880px]">
+      {wall.map((ep, i) => (
+        <div key={ep.who}>
+          <div className="[&_.ink]:!aspect-square [&_.ink]:!flex [&_.ink]:!items-end [&_.ink]:overflow-hidden [&_img]:!w-full [&_img]:!h-[92%] [&_img]:!object-cover [&_img]:!object-top"><Print who={ep.who} ink={"abcdefa"[i] as Ink} /></div>
           <div className="px-4 py-3">
-            <p className={`${display} font-bold text-[19px] text-[#1b1c1b] leading-snug`}>{ep.guest}</p>
-            <p className="text-[15px] text-[#564339] mt-0.5">{ep.company}</p>
+            <p className={`${display} text-[19px] text-[#15101c] leading-snug`}>{ep.guest}</p>
+            <p className="text-[15px] text-[#15101c] mt-0.5">{ep.company}</p>
           </div>
         </div>
       ))}
       <div className="flex items-center px-4">
-        <p className={`${display} font-bold text-[22px] text-[#994200] leading-snug`}>and more at shippingwith.ai</p>
+        <p className={`${display} text-[22px] text-[#15101c] leading-snug`}>and more at shippingwith.ai</p>
       </div>
     </div>
   </div>,
 
   // 4. Who watches
-  <div key="audience" className={`w-full h-full flex flex-col justify-center ${pad}`}>
+  <div key="audience" className={`w-full h-full flex flex-col justify-center ${pad}`} style={{ background: "var(--a)" }}>
     <Kicker>Who is watching</Kicker>
-    <h2 className={`${display} font-bold text-[72px] leading-[1.08] tracking-[-0.02em] text-[#1b1c1b] max-w-[1300px]`}>
+    <h2 className={`${display} text-[72px] leading-[1.08] text-[#15101c] max-w-[1300px]`}>
       People who want to put AI to work, not read about it.
     </h2>
-    <p className="text-[32px] text-[#564339] mt-10 max-w-[1000px] leading-[1.5]">
+    <p className="text-[32px] text-[#15101c] mt-10 max-w-[1000px] leading-[1.5]">
       Founders, operators, salespeople, consultants, investors. Technical or not. They watch to copy something
       and use it the same week.
     </p>
   </div>,
 
   // 5. What your thirty minutes becomes
-  <div key="machine" className={`w-full h-full flex flex-col justify-center ${pad}`}>
+  <div key="machine" className={`w-full h-full flex flex-col justify-center ${pad}`} style={{ background: "#fff" }}>
     <Kicker>What your thirty minutes becomes</Kicker>
-    <h2 className={`${display} font-bold text-[60px] leading-[1.08] tracking-[-0.02em] text-[#1b1c1b] max-w-[1000px] mb-10`}>
+    <h2 className={`${display} text-[60px] leading-[1.08] text-[#15101c] max-w-[1000px] mb-10`}>
       The best explanation of how you work, with your name on it.
     </h2>
     <ul className="space-y-4">
@@ -100,48 +100,45 @@ const slides: React.ReactNode[] = [
         "A share kit in your inbox, plus posts from both hosts tagging you",
         "Yours to use anywhere: your site, your audience, the next person who asks how you do that",
       ].map((item) => (
-        <li key={item} className="flex items-start gap-5 text-[27px] text-[#1b1c1b] leading-snug">
-          <span className="mt-[13px] w-3 h-3 rounded-full bg-[#994200] shrink-0" />
+        <li key={item} className="flex items-start gap-5 text-[27px] text-[#15101c] leading-snug">
+          <span className="mt-[13px] w-4 h-4 bg-[#ff5da8] shrink-0" />
           {item}
         </li>
       ))}
     </ul>
-    <p className={`${display} font-bold text-[36px] text-[#994200] mt-10`}>You talk. We do everything else.</p>
+    <p className={`${display} text-[36px] text-[#15101c] mt-10`}>You talk. We do everything else.</p>
   </div>,
 
   // 6. What it takes
-  <div key="takes" className={`w-full h-full flex flex-col justify-center ${pad}`}>
+  <div key="takes" className={`w-full h-full flex flex-col justify-center ${pad}`} style={{ background: "#fff" }}>
     <Kicker>What it takes from you</Kicker>
-    <div className="grid grid-cols-3 gap-6">
+    <div className="grid grid-cols-3">
       {[
         ["01", "One short call", "Fifteen minutes to lock the topic and check it is a fit, both ways."],
         ["02", "Under thirty minutes recording", "Screen share and walk us through it, the way you would for a colleague."],
         ["03", "That is it", "No prep deck, no script. We edit, publish, cut the clips and send you the kit."],
       ].map(([n, h, p]) => (
-        <div key={n} className="bg-[#f0ebe9] rounded-sm p-8">
-          <p className="text-[40px] font-bold text-[#994200] tabular-nums leading-none mb-5">{n}</p>
-          <p className={`${display} font-bold text-[28px] text-[#1b1c1b] leading-tight mb-3`}>{h}</p>
-          <p className="text-[21px] text-[#564339] leading-[1.5]">{p}</p>
+        <div key={n} className="p-8" style={{ background: { "01": "var(--a)", "02": "var(--b)", "03": "var(--c)" }[n] }}>
+          <p className="text-[40px] font-bold text-[#15101c] tabular-nums leading-none mb-5">{n}</p>
+          <p className={`${display} text-[28px] text-[#15101c] leading-tight mb-3`}>{h}</p>
+          <p className="text-[21px] text-[#15101c] leading-[1.5]">{p}</p>
         </div>
       ))}
     </div>
   </div>,
 
   // 7. The ask
-  <div key="ask" className={`w-full h-full bg-[#994200] text-white flex flex-col items-start justify-center text-left ${pad}`}>
-    <h2 className={`${display} font-bold text-[84px] leading-[1.08] tracking-[-0.03em] max-w-[1200px] [text-wrap:balance]`}>
+  <div key="ask" className={`w-full h-full flex flex-col items-start justify-center text-left ${pad}`} style={{ background: "var(--c)" }}>
+    <h2 className={`${display} text-[84px] leading-[1.08] max-w-[1200px] [text-wrap:balance]`}>
       Fifteen minutes to see if it is a fit?
     </h2>
-    <p className="text-[32px] text-white/80 mt-12 max-w-[1000px] leading-[1.5]">
+    <p className="text-[32px]  mt-12 max-w-[1000px] leading-[1.5]">
       Reply with a day that works. Everything about the show is at{" "}
-      <span className={`${display} font-bold text-[#FFD08A] text-[44px] block mt-3`}>shippingwith.ai/show-your-work</span>
+      <span className={`${display}  text-[44px] block mt-3`}>shippingwith.ai/show-your-work</span>
     </p>
-    <div className="flex items-center gap-5 mt-16">
-      <div className="flex -space-x-3">
-        <Image src="/gautham.png" alt="Gautham" width={72} height={72} className="rounded-full object-cover object-top border-[3px] border-[#994200]" />
-        <Image src="/rahul.jpg" alt="Rahul" width={72} height={72} className="rounded-full object-cover object-top border-[3px] border-[#994200]" />
-      </div>
-      <p className="text-[28px] text-white/80">Gautham &amp; Rahul</p>
+    <div className="flex items-center gap-6 mt-14">
+      <div className="flex w-[260px] [&>*]:flex-1"><Print who="gautham" ink="d" alt="Gautham" /><Print who="rahul" ink="b" alt="Rahul" /></div>
+      <p className="text-[30px] font-extrabold">Gautham &amp; Rahul</p>
     </div>
   </div>,
 ];
@@ -192,15 +189,15 @@ export default function Deck() {
   };
 
   return (
-    <div ref={root} onClick={onClick} className="fixed inset-0 z-[60] bg-[#1b1c1b] select-none cursor-pointer overflow-hidden">
+    <div ref={root} onClick={onClick} className="fixed inset-0 z-[60] bg-[#15101c] select-none cursor-pointer overflow-hidden">
       <div
-        className="absolute left-1/2 top-1/2 bg-[#EBE2CF] overflow-hidden"
+        className="absolute left-1/2 top-1/2 bg-white overflow-hidden"
         style={{ width: W, height: H, transform: `translate(-50%, -50%) scale(${scale})` }}
       >
         {slides[i]}
         {guide && (
           <div
-            className="absolute rounded-full border-4 border-dashed border-black/50 bg-black/15 flex items-center justify-center text-black/60 text-[22px] font-semibold"
+            className="absolute rounded-full border-4 border-dashed border-black/50 bg-black/15 flex items-center justify-center text-black/60 text-[30px] font-extrabold"
             style={{ width: CAM, height: CAM, right: 40, bottom: 40 }}
           >
             camera

@@ -11,7 +11,7 @@ function CopyButton({ text }: { text: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1500);
       }}
-      className="shrink-0 text-xs px-3 py-1 border border-[#d4ccba]/60 text-[#994200] hover:bg-[#994200] hover:text-white hover:border-[#994200] transition-colors"
+      className="shrink-0 text-base px-3 py-1 border-[3px] border-[#15101c] text-[#15101c] hover:bg-[#15101c] hover:text-white hover:border-[#15101c] transition-colors"
     >
       {copied ? "Copied" : "Copy"}
     </button>
@@ -22,10 +22,10 @@ function Block({ label, content }: { label?: string; content: string }) {
   return (
     <div className="mb-4">
       {label && (
-        <p className="text-xs uppercase tracking-widest text-[#994200] font-semibold mb-2">{label}</p>
+        <p className="text-base text-[#15101c] font-semibold mb-2">{label}</p>
       )}
       <div className="flex gap-2 items-start">
-        <pre className="flex-1 text-sm text-[#1b1c1b] leading-relaxed whitespace-pre-wrap bg-[#faf7f4] border border-[#d4ccba]/40 p-4 font-mono">
+        <pre className="flex-1 text-base text-[#15101c] leading-relaxed whitespace-pre-wrap bg-white border-[3px] border-[#15101c] p-4 font-mono">
           {content.trim()}
         </pre>
         <CopyButton text={content.trim()} />
@@ -71,32 +71,32 @@ export function OutputView({ filename, content }: { filename: string; content: s
   const subSections = current ? parseSubSections(current.content) : [];
 
   return (
-    <div className="min-h-screen bg-[#faf7f4]">
+    <div className="min-h-screen bg-white">
       {/* Header */}
-      <div className="border-b border-[#d4ccba]/40 bg-white px-6 py-4 flex items-center justify-between">
+      <div className="border-b border-[#15101c] bg-white px-6 py-4 flex items-center justify-between">
         <div>
-          <p className="text-xs uppercase tracking-widest text-[#994200] font-semibold">Content package ready</p>
-          <p className="text-xs font-mono text-[#94867a] mt-0.5">{filename}</p>
+          <p className="text-base text-[#15101c] font-semibold">Content package ready</p>
+          <p className="text-base font-mono text-[#5d5866] mt-0.5">{filename}</p>
         </div>
         <button
           onClick={() => window.location.reload()}
-          className="text-xs text-[#994200] border border-[#994200]/30 px-4 py-2 hover:bg-[#994200]/5 transition-colors"
+          className="text-base text-[#15101c] border-[3px] border-[#15101c] px-4 py-2 hover:bg-[#15101c]/5 transition-colors"
         >
           New episode
         </button>
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-[#d4ccba]/40 bg-white px-6 overflow-x-auto">
+      <div className="border-b border-[#15101c] bg-white px-6 overflow-x-auto">
         <div className="flex gap-0 min-w-max">
           {sections.map((s, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
-              className={`px-4 py-3 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap ${
+              className={`px-4 py-3 text-base font-semibold border-b-2 transition-colors whitespace-nowrap ${
                 active === i
-                  ? "border-[#994200] text-[#994200]"
-                  : "border-transparent text-[#94867a] hover:text-[#564339]"
+                  ? "border-[#15101c] text-[#15101c]"
+                  : "border-transparent text-[#5d5866] hover:text-[#15101c]"
               }`}
             >
               {s.short}
@@ -111,7 +111,7 @@ export function OutputView({ filename, content }: { filename: string; content: s
           <Block content={content} />
         ) : current && (
           <>
-            <h2 className="font-[family-name:var(--font-space-grotesk)] text-lg font-bold text-[#1b1c1b] mb-6 tracking-tight">
+            <h2 className="text-lg font-bold text-[#15101c] mb-6 tracking-[-0.05em]">
               {current.title}
             </h2>
             {subSections.map((sub, i) => (

@@ -1,10 +1,15 @@
-import Image from "next/image";
+import { PageHead } from "@/look/ui";
 
 // Private directory of every unlisted page on this site: not in the nav,
 // no sitemap/robots infra on this site to exclude from anyway. Add a row
 // here whenever a new unlisted page ships.
 
 const pages = [
+  {
+    href: "/brand",
+    title: "Brand guide",
+    desc: "For thumbnail makers and designers: logo, colours, typeface, the thumbnail layout and every file to download.",
+  },
   {
     href: "/show-your-work",
     title: "Show Your Work",
@@ -114,31 +119,11 @@ const pages = [
 
 export default function Unlisted() {
   return (
-    <main className="max-w-2xl mx-auto px-5 pt-4 pb-8">
-
-      {/* Header */}
-      <div className="mb-2.5 flex items-baseline justify-between gap-3">
-        <h1 className="text-lg font-semibold font-[family-name:var(--font-space-grotesk)] tracking-tight text-[#1c1b1b]">
-          Unlisted pages
-        </h1>
-        <p className="text-[11px] text-[#564339]/70">Not in the nav. Link only.</p>
-      </div>
-
-      <div className="border-t border-[#ddc1b3]" />
-
-      <ul className="divide-y divide-[#ddc1b3]">
-        {pages.map((p) => (
-          <li key={p.href}>
-            <a href={p.href} className="group flex items-center gap-2.5 py-1.5">
-              <span className="text-sm font-bold text-[#994200] group-hover:underline whitespace-nowrap shrink-0">
-                {p.title} →
-              </span>
-              <span className="truncate text-[11px] text-[#564339]/80">{p.desc}</span>
-            </a>
-          </li>
-        ))}
+    <main className="page">
+      <PageHead page="unlisted" kicker="Not in the nav. Link only." title="Unlisted pages" />
+      <ul className="tiles w">
+        {pages.map((p) => <li key={p.href}><a href={p.href}>{p.title}<small>{p.desc}</small></a></li>)}
       </ul>
-
     </main>
   );
 }
