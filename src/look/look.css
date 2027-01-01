@@ -224,6 +224,10 @@
 
   & .hostcards { gap: 0; }
   & .sign { display: grid; grid-template-columns: clamp(110px, 15vw, 240px) clamp(110px, 15vw, 240px) 1fr; background: var(--c); }
+  /* the sign-off never repeats the colour of the heading above it (photo inks are set inline) */
+  & .sec:nth-of-type(6n + 1) + .sign { background: var(--f); }
+  & .sec:nth-of-type(6n + 4) + .sign .ink:first-child { background: var(--a) !important; }
+  & .sec:nth-of-type(6n + 3) + .sign .ink:nth-child(2) { background: var(--a) !important; }
   & .sign > div:last-child { align-self: center; padding: 24px var(--side); font-weight: 800; }
   & .say { font-size: clamp(28px, 3vw, 52px); line-height: 0.98; letter-spacing: -0.045em; margin-bottom: 14px; text-wrap: balance; }
   & .embed { margin-inline: var(--gut); padding-bottom: var(--gap); }

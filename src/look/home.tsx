@@ -49,12 +49,13 @@ function Close() {
 }
 
 // To feature an episode: video id, guest photo, short result, panel ink, three photo inks.
+// Same colours must never touch: leave out the panel ink of this row, the row above and the row below.
 const pulls: [string, Person, string, Ink, string][] = [
-  ["WZW7n37quOI", "sherry", "7 figures raised", "c", "aeb"],
-  ["tlbIptJtw5I", "sushant", "4 hours into 10 minutes", "a", "cfd"],
-  ["-GxELVga1wE", "melody", "8 years into 1 month", "b", "dca"],
-  ["C5TrZsZVqH8", "itamar", "3 staff who never quit", "f", "ebc"],
-  ["AhQVNA_9MRE", "natasha", "An inbox into a brief", "d", "cba"],
+  ["WZW7n37quOI", "sherry", "7 figures raised", "c", "ebd"],
+  ["tlbIptJtw5I", "sushant", "4 hours into 10 minutes", "a", "fed"],
+  ["-GxELVga1wE", "melody", "8 years into 1 month", "b", "ecd"],
+  ["C5TrZsZVqH8", "itamar", "3 staff who never quit", "f", "eac"],
+  ["AhQVNA_9MRE", "natasha", "An inbox into a brief", "d", "bca"],
 ];
 
 export function Homepage() {
